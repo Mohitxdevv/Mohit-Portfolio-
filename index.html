@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080807">
+  <meta name="description" content="Mohit — developer, creator, gamer and explorer. Discover BuildsWithMohit: experiments, projects and a journey of learning by building.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BuildsWithMohit — Create. Learn. Build. Repeat.">
+  <meta property="og:description" content="A personal digital identity for Mohit: developer, creator, gamer and explorer.">
+  <title>BuildsWithMohit — Create. Learn. Build. Repeat.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#080807;--surface:#10100e;--ink:#f3f0e9;--muted:#99968e;--line:rgba(243,240,233,.13);--gold:#c8a86a;--gold-bright:#e1c98d;--serif:Georgia,'Times New Roman',serif;--sans:'DM Sans',Arial,sans-serif;--display:'Manrope',Arial,sans-serif;--mono:'DM Mono',monospace;--gutter:clamp(22px,6.4vw,96px);--nav-height:78px}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height) + 22px);background:var(--bg)}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+    a{color:inherit}button{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:5px}
+    .skip-link{position:fixed;top:10px;left:10px;z-index:2000;padding:10px 14px;background:var(--gold-bright);color:#111;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}
+    .topbar{position:fixed;inset:0 0 auto;z-index:1000;height:var(--nav-height);padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:background .35s,border-color .35s,backdrop-filter .35s}.topbar.scrolled{background:rgba(8,8,7,.82);border-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.04em}.brand-mark{display:grid;place-items:center;width:31px;height:31px;border:1px solid rgba(200,168,106,.62);color:var(--gold-bright);font:500 13px var(--serif);transform:rotate(-45deg)}.brand-mark span{transform:rotate(45deg)}
+    .nav-links{display:flex;gap:clamp(19px,3vw,44px);align-items:center;list-style:none;padding:0;margin:0}.nav-links a{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#c0bdb5;transition:color .2s}.nav-links a:hover{color:var(--gold-bright)}.nav-contact{border:1px solid rgba(200,168,106,.55);padding:10px 15px;color:var(--gold-bright)!important}
+    .menu-toggle{display:none;width:42px;height:42px;padding:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.menu-toggle span{display:block;height:1px;background:currentColor;margin:5px 0;transition:transform .25s}
+    .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:calc(var(--nav-height) + 50px) var(--gutter) 74px;background:radial-gradient(ellipse at 75% 42%,rgba(154,119,53,.12),transparent 36%),linear-gradient(180deg,#0b0b09 0%,#080807 78%)}
+    #particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}.hero-content{position:relative;z-index:2;width:min(100%,1170px);margin:0 auto}.eyebrow,.section-kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font:10px var(--mono);letter-spacing:.19em;text-transform:uppercase}.eyebrow::before,.section-kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+    .hero-brand{margin:23px 0 18px;font:500 clamp(13px,1.3vw,17px) var(--mono);letter-spacing:.22em;color:#d4d0c7}.hero h1{max-width:1050px;margin:0;font:500 clamp(44px,8.35vw,116px)/.98 var(--display);letter-spacing:-.075em;text-transform:uppercase}.hero h1 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.075em;color:var(--gold-bright)}
+    .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:clamp(32px,5vw,62px)}.hero-intro{max-width:420px;color:#b1aea6;font-size:15px}.hero-intro strong{font-weight:500;color:var(--ink)}.hero-actions{display:flex;flex-wrap:wrap;gap:12px}.button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:15px;padding:0 18px;border:1px solid rgba(200,168,106,.66);color:var(--gold-bright);font:11px var(--mono);letter-spacing:.05em;text-decoration:none;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s,transform .25s;cursor:pointer;background:transparent}.button:hover{background:var(--gold-bright);border-color:var(--gold-bright);color:#111;transform:translateY(-2px)}.button .arrow{font-size:16px;transition:transform .25s}.button:hover .arrow{transform:translate(3px,-3px)}.button.secondary{border-color:var(--line);color:#dfddd7}.hero-index{position:absolute;right:var(--gutter);bottom:38px;z-index:2;color:#76736c;font:9px var(--mono);letter-spacing:.15em;text-transform:uppercase}
+    .scroll-cue{position:absolute;left:var(--gutter);bottom:36px;z-index:2;display:flex;align-items:center;gap:12px;color:#8e8b83;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}.scroll-cue i{display:block;width:45px;height:1px;background:var(--gold);transform-origin:left;animation:cue 2s ease-in-out infinite}@keyframes cue{50%{transform:scaleX(.45);opacity:.5}}
+    .section{position:relative;padding:clamp(84px,12vw,164px) var(--gutter)}.section-inner{width:min(100%,1170px);margin:0 auto}.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:35px;margin-bottom:clamp(42px,7vw,86px)}.section-title{margin:15px 0 0;font:500 clamp(40px,6.4vw,78px)/1.02 var(--display);letter-spacing:-.07em}.section-title em{color:var(--gold-bright);font:italic 400 1em var(--serif);letter-spacing:-.06em}.heading-note{max-width:230px;margin:0 0 5px;color:var(--muted);font-size:12px}
+    .about-grid{display:grid;grid-template-columns:1fr .78fr;gap:clamp(50px,10vw,145px);align-items:start}.about-copy{max-width:690px;font-size:clamp(19px,2.4vw,27px);line-height:1.55;letter-spacing:-.035em;color:#d5d2ca}.about-copy p{margin:0 0 23px}.about-copy strong{font-weight:500;color:var(--gold-bright)}.about-aside{padding-top:8px}.about-aside .large-note{font:italic clamp(25px,3vw,37px)/1.28 var(--serif);color:var(--gold-bright)}.about-aside p{max-width:340px;color:var(--muted);font-size:13px}.rule{height:1px;margin:30px 0;background:var(--line)}.micro-label{color:#8e8a82;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+    .projects-section{background:#0b0b09}.project-list{border-top:1px solid var(--line)}.project{position:relative;display:grid;grid-template-columns:75px minmax(0,1fr) minmax(200px,.68fr) 44px;gap:clamp(15px,3.8vw,52px);align-items:center;min-height:190px;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .35s}.project::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .35s}.project:hover{padding-left:17px}.project:hover::before{transform:scaleY(1)}.project-number{align-self:start;padding-top:9px;color:#77746d;font:10px var(--mono)}.project-main h3{margin:0;font:500 clamp(27px,4vw,45px)/1.05 var(--display);letter-spacing:-.06em}.project-category{display:inline-block;margin-top:10px;color:var(--gold);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.project-description{max-width:320px;color:#aaa79f;font-size:13px;line-height:1.7}.project-tech{display:block;margin-top:11px;color:#79766e;font:9px var(--mono);letter-spacing:.04em}.project-open{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--gold-bright);font-size:18px;cursor:pointer;transition:background .25s,transform .25s,border-color .25s}.project-open:hover{background:var(--gold-bright);border-color:var(--gold-bright);color:#111;transform:rotate(45deg)}
+    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.skill{min-height:120px;padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}.skill:hover{background:rgba(200,168,106,.055)}.skill span:first-child{font:500 clamp(15px,1.6vw,19px) var(--display)}.skill small{color:#858178;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.skill .skill-index{color:var(--gold);font:9px var(--mono)}
+    .journey-section{background:#0b0b09}.timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:55px}.timeline::before{content:"";position:absolute;top:8px;left:0;right:0;height:1px;background:var(--line)}.moment{position:relative;padding:35px 22px 0 0}.moment::before{content:"";position:absolute;top:3px;left:0;width:10px;height:10px;border-radius:50%;background:var(--bg);border:1px solid var(--gold)}.moment h3{font:500 16px var(--display);margin:0 0 10px}.moment p{max-width:190px;margin:0;color:var(--muted);font-size:12px;line-height:1.75}.moment .moment-count{display:block;margin-bottom:12px;color:#77746d;font:9px var(--mono);letter-spacing:.1em}.timeline-note{margin-top:42px;color:#77746d;font:9px var(--mono);letter-spacing:.08em}
+    .contact-section{min-height:490px;display:flex;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 70%,rgba(154,119,53,.11),transparent 52%),var(--bg)}.contact-section .section-inner{display:flex;flex-direction:column;align-items:center}.contact-title{max-width:900px;margin:22px auto 26px;font:500 clamp(44px,8vw,95px)/.98 var(--display);letter-spacing:-.075em}.contact-title em{color:var(--gold-bright);font:italic 400 1em var(--serif)}.contact-copy{max-width:410px;margin:0 auto 32px;color:var(--muted);font-size:13px}.social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.social-link{display:inline-flex;gap:12px;align-items:center;padding:11px 15px;border:1px solid var(--line);font:10px var(--mono);text-decoration:none;color:#d0cdc5;transition:border-color .2s,color .2s,background .2s}.social-link:hover{border-color:var(--gold);color:var(--gold-bright);background:rgba(200,168,106,.06)}.social-link[aria-disabled="true"]{opacity:.5;cursor:not-allowed}.social-link .outbound{color:var(--gold);font-size:13px}
+    footer{padding:21px var(--gutter);border-top:1px solid var(--line)}.footer-inner{width:min(100%,1170px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#77746d;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.footer-tagline{color:#aaa69d}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.is-visible{opacity:1;transform:translateY(0)}.project:nth-child(2){transition-delay:.07s}.project:nth-child(3){transition-delay:.12s}.project:nth-child(4){transition-delay:.17s}.project:nth-child(5){transition-delay:.22s}
+    .loader{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:loader-out .55s 1.05s forwards}.loader-inner{text-align:center}.loader-symbol{margin:auto;display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(200,168,106,.7);color:var(--gold-bright);font:italic 20px var(--serif);animation:loader-spin 1.5s ease-in-out infinite alternate}.loader-label{margin-top:15px;color:#88847a;font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase}@keyframes loader-spin{to{transform:rotate(45deg)}}@keyframes loader-out{to{opacity:0;visibility:hidden}}
+    .cursor{position:fixed;z-index:2500;top:0;left:0;width:12px;height:12px;border:1px solid var(--gold-bright);border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s,opacity .2s;mix-blend-mode:difference}.cursor.on{opacity:1}.cursor.hover{width:38px;height:38px;background:rgba(200,168,106,.17)}
+    dialog{width:min(580px,calc(100% - 32px));padding:0;border:1px solid rgba(200,168,106,.4);background:#10100e;color:var(--ink);box-shadow:0 25px 100px #000b}dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(7px)}.dialog-content{padding:clamp(24px,6vw,48px)}.dialog-close{float:right;border:1px solid var(--line);width:35px;height:35px;background:transparent;color:var(--ink);font-size:18px;cursor:pointer}.dialog-kicker{color:var(--gold);font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}.dialog-content h2{margin:25px 0 12px;font:500 clamp(32px,7vw,54px)/1 var(--display);letter-spacing:-.06em}.dialog-content p{color:#b4b0a7;font-size:14px}.dialog-note{margin-top:25px;padding-top:18px;border-top:1px solid var(--line);color:#827e75;font:10px/1.7 var(--mono)}
+    @media(min-width:1450px){:root{--gutter:max(96px,calc((100vw - 1300px)/2))}}
+    @media(max-width:800px){:root{--nav-height:68px}.nav-links{gap:17px}.nav-links a{font-size:9px}.nav-contact{padding:8px 11px}.hero h1{font-size:clamp(46px,10.5vw,84px)}.about-grid{grid-template-columns:1fr .72fr;gap:45px}.project{grid-template-columns:42px minmax(0,1fr) minmax(165px,.7fr) 40px;gap:20px;min-height:170px}.skills-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(5,1fr)}.moment{padding-right:13px}.moment h3{font-size:14px}.moment p{font-size:11px}}
+    @media(max-width:620px){.topbar{height:64px}.menu-toggle{display:block}.nav-links{position:absolute;top:63px;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter) 18px;background:rgba(8,8,7,.97);border-bottom:1px solid var(--line);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}.nav-links.open{visibility:visible;opacity:1;transform:translateY(0)}.nav-links li{border-bottom:1px solid rgba(243,240,233,.08)}.nav-links a{display:block;padding:14px 0;font-size:10px}.nav-links .nav-contact{display:inline-block;margin-top:9px;padding:10px 14px}.hero{min-height:95svh;padding-top:120px;padding-bottom:102px}.hero-brand{letter-spacing:.14em}.hero h1{font-size:clamp(43px,12.4vw,76px)}.hero-bottom{display:block;margin-top:30px}.hero-intro{max-width:360px;font-size:14px}.hero-actions{margin-top:22px}.button{min-height:45px;padding:0 13px;font-size:9px}.hero-index{bottom:22px;font-size:8px}.scroll-cue{bottom:21px}.section-heading{display:block;margin-bottom:42px}.heading-note{margin-top:20px}.about-grid{grid-template-columns:1fr;gap:32px}.about-copy{font-size:21px}.about-aside .large-note{font-size:28px}.project{grid-template-columns:34px minmax(0,1fr) 35px;gap:13px;min-height:0;padding:25px 0}.project-number{font-size:9px}.project-main h3{font-size:29px}.project-description{grid-column:2;max-width:none;margin-top:-3px;font-size:12px}.project-open{grid-column:3;grid-row:1;width:34px;height:34px}.project-tech{line-height:1.7}.skills-grid{grid-template-columns:repeat(2,1fr)}.skill{min-height:105px;padding:16px}.skill span:first-child{font-size:15px}.timeline{grid-template-columns:1fr;margin:35px 0 0 4px;gap:0}.timeline::before{top:0;bottom:0;left:4px;right:auto;width:1px;height:auto}.moment{padding:0 0 30px 30px}.moment::before{top:3px;left:0}.moment h3{font-size:15px}.moment p{max-width:340px;font-size:12px}.moment .moment-count{margin-bottom:5px}.timeline-note{line-height:1.8}.contact-section{min-height:430px}.contact-title{font-size:clamp(46px,13vw,74px)}.footer-inner{flex-direction:column;align-items:flex-start;line-height:1.7}.cursor{display:none}}
+    @media(max-width:360px){:root{--gutter:18px}.hero-actions{gap:8px}.button{padding:0 10px}.brand{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}#particles{display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="loader" aria-hidden="true"><div class="loader-inner"><div class="loader-symbol">M</div><div class="loader-label">A work in progress</div></div></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home" aria-label="BuildsWithMohit home"><span class="brand-mark"><span>M</span></span><span>BUILDSWITHMOHIT</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    <nav aria-label="Main navigation"><ul class="nav-links" id="navigation">
+      <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#journey">Journey</a></li><li><a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a></li>
+    </ul></nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <p class="eyebrow">A personal digital identity</p>
+        <p class="hero-brand">BUILDS WITH MOHIT</p>
+        <h1 id="hero-title">I DON'T JUST USE TECHNOLOGY.<br><em>I BUILD WITH IT.</em></h1>
+        <div class="hero-bottom">
+          <p class="hero-intro"><strong>Developer. Creator. Gamer. Explorer.</strong><br>Curious by nature. Learning out loud, making things real, and finding what’s possible one project at a time.</p>
+          <div class="hero-actions"><a class="button" href="#about">Explore my journey <span class="arrow" aria-hidden="true">↘</span></a><a class="button secondary" href="#projects">View my projects <span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><i></i> Scroll to explore</div><div class="hero-index" aria-hidden="true">Independent mind · Always learning</div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-inner">
+        <div class="section-heading reveal"><div><p class="section-kicker">01 / A little about me</p><h2 class="section-title" id="about-title">Curiosity, <em>in motion.</em></h2></div><p class="heading-note">Still learning. Always making. Here’s what drives the work.</p></div>
+        <div class="about-grid reveal"><div class="about-copy">
+          <p>I’m Mohit — a student, developer, gamer, and digital creator figuring things out by <strong>building them.</strong></p>
+          <p>I make websites and applications, experiment with AI, and explore game development. Each idea is a chance to learn something new and turn curiosity into a real digital experience.</p>
+          <p>No grand claims — just a genuine interest in making things better, learning as I go, and seeing where the next experiment leads.</p>
+        </div><aside class="about-aside"><span class="micro-label">The approach</span><div class="rule"></div><p class="large-note">“The best way to learn is to make something that matters to you.”</p><p>From the first sketch to the last small detail, I enjoy the process as much as the result.</p><div class="rule"></div><span class="micro-label">Create. Learn. Build. Repeat.</span></aside></div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-inner">
+        <div class="section-heading reveal"><div><p class="section-kicker">02 / Selected explorations</p><h2 class="section-title" id="projects-title">Made with <em>intent.</em></h2></div><p class="heading-note">A growing collection of ideas, experiments, and things brought to life.</p></div>
+        <div class="project-list">
+          <article class="project reveal"><span class="project-number">01</span><div class="project-main"><h3>VedAI</h3><span class="project-category">Knowledge · AI exploration</span></div><p class="project-description">A Vedic knowledge application featuring shlokas, references, and AI-powered exploration.<span class="project-tech">SHLOKAS / REFERENCES / AI</span></p><button class="project-open" type="button" data-project="vedai" aria-label="View VedAI project details">↗</button></article>
+          <article class="project reveal"><span class="project-number">02</span><div class="project-main"><h3>Ascent Esport</h3><span class="project-category">Gaming · Esports</span></div><p class="project-description">An esports organization and team project, built around a shared passion for competitive gaming.<span class="project-tech">ORGANIZATION / TEAM PROJECT</span></p><button class="project-open" type="button" data-project="ascent" aria-label="View Ascent Esport project details">↗</button></article>
+          <article class="project reveal"><span class="project-number">03</span><div class="project-main"><h3>Printzo</h3><span class="project-category">Product · Application</span></div><p class="project-description">An application project exploring how a useful product can bring an idea to life.<span class="project-tech">APPLICATION PROJECT</span></p><button class="project-open" type="button" data-project="printzo" aria-label="View Printzo project details">↗</button></article>
+          <article class="project reveal"><span class="project-number">04</span><div class="project-main"><h3>FAUG: The Untold Story</h3><span class="project-category">Writing · Published book</span></div><p class="project-description">A published book project inspired by the world of FAUG.<span class="project-tech">BOOK PROJECT</span></p><button class="project-open" type="button" data-project="faug" aria-label="View FAUG: The Untold Story project details">↗</button></article>
+          <article class="project reveal"><span class="project-number">05</span><div class="project-main"><h3>BuildsWithMohit</h3><span class="project-category">Personal · Creative technology</span></div><p class="project-description">A home for personal creative experiments, development ideas, and the work of learning in public.<span class="project-tech">WEB / CREATIVE EXPERIMENTS</span></p><button class="project-open" type="button" data-project="brand" aria-label="View BuildsWithMohit project details">↗</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title"><div class="section-inner">
+      <div class="section-heading reveal"><div><p class="section-kicker">03 / Tools & practice</p><h2 class="section-title" id="skills-title">Things I <em>work with.</em></h2></div><p class="heading-note">A toolkit in progress — explored through curiosity and hands-on practice.</p></div>
+      <div class="skills-grid reveal">
+        <div class="skill"><span>HTML</span><small>Web foundations</small><span class="skill-index">01</span></div><div class="skill"><span>CSS</span><small>Visual craft</small><span class="skill-index">02</span></div><div class="skill"><span>Website Development</span><small>Digital experiences</small><span class="skill-index">03</span></div><div class="skill"><span>AI Tools</span><small>Experimentation</small><span class="skill-index">04</span></div><div class="skill"><span>Firebase</span><small>App services</small><span class="skill-index">05</span></div><div class="skill"><span>Video Editing</span><small>Story in motion</small><span class="skill-index">06</span></div><div class="skill"><span>Graphic Design</span><small>Visual communication</small><span class="skill-index">07</span></div><div class="skill"><span>Creative Direction</span><small>Ideas into experiences</small><span class="skill-index">08</span></div>
+      </div>
+    </div></section>
+
+    <section class="section journey-section" id="journey" aria-labelledby="journey-title"><div class="section-inner">
+      <div class="section-heading reveal"><div><p class="section-kicker">04 / The process so far</p><h2 class="section-title" id="journey-title">A journey <em>still unfolding.</em></h2></div><p class="heading-note">Not a list of milestones. Just the next thing I’m curious about.</p></div>
+      <div class="timeline reveal">
+        <article class="moment"><span class="moment-count">01 / BEGIN</span><h3>Learning technology</h3><p>Following curiosity, exploring tools, and building a foundation one concept at a time.</p></article>
+        <article class="moment"><span class="moment-count">02 / MAKE</span><h3>Starting projects</h3><p>Turning ideas into small experiments and learning from the process of making them.</p></article>
+        <article class="moment"><span class="moment-count">03 / PLAY</span><h3>Gaming & esports</h3><p>Exploring the communities, creativity, and teamwork around competitive gaming.</p></article>
+        <article class="moment"><span class="moment-count">04 / EXPLORE</span><h3>Building products</h3><p>Trying new ways to bring useful digital experiences and applications to life.</p></article>
+        <article class="moment"><span class="moment-count">05 / NEXT</span><h3>Growing as a creator</h3><p>Keep learning, share the work, and see what the next idea becomes.</p></article>
+      </div>
+      <p class="timeline-note reveal">A LIVING TIMELINE · EDIT THESE NOTES AS THE JOURNEY GROWS</p>
+    </div></section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title"><div class="section-inner reveal">
+      <p class="section-kicker">05 / Start a conversation</p><h2 class="contact-title" id="contact-title">Have an idea?<br><em>Let’s build it.</em></h2><p class="contact-copy">Have a project, a question, or just want to connect? Find me around the web.</p>
+      <div class="social-links" id="social-links" aria-label="Social links"></div>
+    </div></section>
+  </main>
+  <footer><div class="footer-inner"><span>© <span id="year"></span> BuildsWithMohit</span><span class="footer-tagline">Create. Learn. Build. Repeat.</span><a href="#home" style="text-decoration:none;color:inherit">Back to top ↑</a></div></footer>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-content"><button class="dialog-close" type="button" aria-label="Close project details">×</button><span class="dialog-kicker" id="dialog-category"></span><h2 id="dialog-title"></h2><p id="dialog-description"></p><p class="dialog-note">A project description, not a live preview. Project links and images will be added when available.</p></div></dialog>
+  <script>
+    // Update these values when you want to change the contact destinations.
+    const CONTACT_LINKS = [
+      { label: 'Instagram', href: 'https://www.instagram.com/itsdesinoob' },
+      { label: 'GitHub', href: 'https://github.com/Mohitxdevv' },
+      { label: 'Email', href: '' },
+      { label: 'YouTube', href: 'https://youtube.com/@itsdesinoob' }
+    ];
+    const PROJECTS = {
+      vedai: { title: 'VedAI', category: 'Knowledge · AI exploration', description: 'A Vedic knowledge application featuring shlokas, references, and AI-powered exploration. No live project URL or preview has been provided yet.' },
+      ascent: { title: 'Ascent Esport', category: 'Gaming · Esports', description: 'An esports organization and team project. No project URL or preview has been provided yet.' },
+      printzo: { title: 'Printzo', category: 'Product · Application', description: 'An application project. No project URL or preview has been provided yet.' },
+      faug: { title: 'FAUG: The Untold Story', category: 'Writing · Published book', description: 'A published book project. No purchase or project URL has been provided yet.' },
+      brand: { title: 'BuildsWithMohit', category: 'Personal · Creative technology', description: 'Personal creative and development experiments. This portfolio is a starting point for the evolving collection.' }
+    };
+    const socialContainer = document.getElementById('social-links');
+    CONTACT_LINKS.forEach(({ label, href }) => {
+      const link = document.createElement('a');
+      link.className = 'social-link';
+      link.textContent = label;
+      if (href) { link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.setAttribute('aria-label', label + ' (opens in a new tab)'); const arrow = document.createElement('span'); arrow.className = 'outbound'; arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '↗'; link.append(arrow); }
+      else { link.href = '#contact'; link.setAttribute('aria-disabled', 'true'); link.title = 'Add your email address in CONTACT_LINKS to enable this link'; }
+      socialContainer.append(link);
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const topbar = document.getElementById('topbar');
+    const updateTopbar = () => topbar.classList.toggle('scrolled', window.scrollY > 24);
+    updateTopbar(); window.addEventListener('scroll', updateTopbar, { passive: true });
+    const menuToggle = document.querySelector('.menu-toggle'); const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => { const open = menuToggle.getAttribute('aria-expanded') === 'true'; menuToggle.setAttribute('aria-expanded', String(!open)); menuToggle.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation'); navLinks.classList.toggle('open', !open); });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { navLinks.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Open navigation'); }));
+    const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); } }), { threshold: .12 }) : null;
+    document.querySelectorAll('.reveal').forEach(el => revealObserver ? revealObserver.observe(el) : el.classList.add('is-visible'));
+    const dialog = document.getElementById('project-dialog');
+    document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => { const project = PROJECTS[button.dataset.project]; if (!project) return; document.getElementById('dialog-title').textContent = project.title; document.getElementById('dialog-category').textContent = project.category; document.getElementById('dialog-description').textContent = project.description; if (typeof dialog.showModal === 'function') dialog.showModal(); else window.alert(project.title + '\n\n' + project.description); }));
+    document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    const cursor = document.querySelector('.cursor');
+    if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { let x = -30, y = -30; window.addEventListener('mousemove', event => { x = event.clientX; y = event.clientY; cursor.style.left = x + 'px'; cursor.style.top = y + 'px'; cursor.classList.add('on'); }, { passive: true }); document.querySelectorAll('a,button').forEach(el => { el.addEventListener('mouseenter', () => cursor.classList.add('hover')); el.addEventListener('mouseleave', () => cursor.classList.remove('hover')); }); document.addEventListener('mouseleave', () => cursor.classList.remove('on')); }
+    // Lightweight decorative particles; disabled for reduced-motion preferences.
+    const canvas = document.getElementById('particles'); const ctx = canvas.getContext && canvas.getContext('2d');
+    if (ctx && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let width = 0, height = 0, particles = [], frame = 0;
+      const resize = () => { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); width = canvas.clientWidth; height = canvas.clientHeight; canvas.width = width * dpr; canvas.height = height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const count = Math.min(42, Math.max(15, Math.floor(width / 30))); particles = Array.from({ length: count }, () => ({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 1.25 + .35, a: Math.random() * .42 + .12, s: Math.random() * .18 + .035, phase: Math.random() * 6.28 })); };
+      const draw = () => { ctx.clearRect(0, 0, width, height); frame += .01; particles.forEach(p => { p.y -= p.s; if (p.y < -2) { p.y = height + 2; p.x = Math.random() * width; } ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(225,201,141,' + (p.a * (.65 + Math.sin(frame + p.phase) * .35)) + ')'; ctx.fill(); }); requestAnimationFrame(draw); };
+      resize(); window.addEventListener('resize', resize, { passive: true }); requestAnimationFrame(draw);
+    }
+  </script>
+</body>
+</html>
